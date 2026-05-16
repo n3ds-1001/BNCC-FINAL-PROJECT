@@ -19,10 +19,10 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link" href="{{ route('employees.index') }}" aria-current="page">Staff List</a>
+          <a class="nav-link" href="{{ route('login') }}">Login</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="{{ route('employees.create') }}">Add</a>
+          <a class="nav-link" href="{{ route('register') }}">Register</a>
         </li>
       </ul>
     </div>

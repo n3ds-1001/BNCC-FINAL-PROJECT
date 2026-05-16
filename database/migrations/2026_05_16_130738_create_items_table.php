@@ -13,13 +13,16 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('employees', function (Blueprint $table) {
+        Schema::create('items', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->integer('age');
-            $table->text('address');
-            $table->string('phonenum');
+            $table->string('Name');
+            $table->integer('Price');
+            $table->integer('Quantity');
+            $table->unsignedBigInteger('category_id');
+            $table->string('image')->nullable();
             $table->timestamps();
+
+            $table->foreign("category_id")->references("id")->on("item_categories")->onUpdate("cascade")->onDelete("cascade");
         });
     }
 
@@ -30,6 +33,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('employees');
+        Schema::dropIfExists('items');
     }
 };

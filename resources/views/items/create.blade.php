@@ -12,17 +12,17 @@
 
 <nav class="navbar navbar-dark navbar-expand-lg bg-primary">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/">PT Londo Beli</a>
+    <a class="navbar-brand" href="/">PT Londo Beli - (Admin)</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link" aria-current="page" href="{{ route('employees.index') }}">Staff List</a>
+          <a class="nav-link" aria-current="page" href="{{ route('items.index') }}">Index Management</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active">Add </a>
+          <a class="nav-link active">Create Item</a>
         </li>
         </li>
       </ul>
@@ -34,27 +34,41 @@
 <br>
 
 <div class="container sm">
-    <form method="POST" enctype="multipart/form-data" action="{{ route('employees.store') }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ route('items.store') }}">
         @csrf
 
         <div class="mb-3">
-            <label for="name" class="form-label">Employee Name</label>
-            <input type="text" class="form-control" id="name" name="name">
+            <label for="Name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="Name" name="Name">
+        </div>
+
+<div class="mb-3">
+    <label for="category_id" class="form-label">Category</label>
+
+    <select name="category_id" id="category_id" class="form-control" required>
+        @foreach ($categories as $kat)
+            <option value="{{ $kat->id }}">
+                {{ $kat->category }}
+            </option>
+        @endforeach
+    </select>
+</div>
+      
+
+
+        <div class="mb-3">
+            <label for="Price" class="form-label">Price</label>
+            <input type="number" class="form-control" id="Price" name="Price">
         </div>
 
         <div class="mb-3">
-            <label for="age" class="form-label">Employee Age</label>
-            <input type="number" class="form-control" id="age" name="age">
+            <label for="Quantity" class="form-label">Quantity</label>
+            <input type="number" class="form-control" id="Quantity" name="Quantity">
         </div>
 
         <div class="mb-3">
-            <label for="address" class="form-label">Employee Address</label>
-            <input type="text" class="form-control" id="address" name="address">
-        </div>
-
-        <div class="mb-3">
-            <label for="phonenum" class="form-label">Employee Phone Number</label>
-            <input type="text" class="form-control" id="phonenum" name="phonenum">
+            <label for="image" class="form-label">Quantity</label>
+            <input type="file" class="form-control" id="image" name="image" aria-describeby="emailHelp">
         </div>
 
         <button type="submit" class="btn btn-primary">Submit</button>
